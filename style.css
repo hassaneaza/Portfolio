@@ -1,0 +1,448 @@
+/* --- Global Variables (Modernized Color Theme) --- */
+:root {
+    --bg-color: #030712;       /* Ultra deep obsidian black */
+    --card-bg: #111827;        /* Crisp dark grey for cards */
+    --text-color: #f9fafb;     /* Clean off-white */
+    --text-muted: #9ca3af;     /* Balanced slate grey for descriptions */
+    --accent-color: #6366f1;   /* Vibrant Electric Indigo */
+    --nav-height: 70px;        /* Consistent height for navbar */
+}
+
+/* --- Global Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;   /* Makes clicking nav links smooth-scroll */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding-top: var(--nav-height); /* Prevents the fixed header from covering your Hero section content */
+}
+
+/* --- Layout Sections --- */
+section {
+    padding: 80px 10%;
+}
+
+/* --- Section Headings Styling --- */
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+/* Creates a small decorative indigo line under every H2 heading */
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: var(--accent-color);
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* --- Navigation Header --- */
+header {
+    background-color: rgba(3, 7, 18, 0.85); /* Matches ultra deep black with opacity */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: var(--nav-height);
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--card-bg);
+}
+
+/* Align the Logo and the entire Link List horizontally */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Pushes logo to left, links to right */
+    align-items: center;            /* Vertically centers them */
+    height: 100%;
+    padding: 0 40px;                
+    background-color: var(--bg-color); /* Kept seamless with background theme */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* Turn the vertical list into a horizontal row */
+.nav-links {
+    display: flex;                  /* Aligns the <li> items horizontally */
+    list-style: none;               /* REMOVES THE BULLET POINTS */
+    margin: 0;
+    padding: 0;
+    gap: 20px;                      /* Adds spacing between each link */
+    align-items: center;
+}
+
+/* Style the links */
+.nav-links a {
+    text-decoration: none;          /* Removes default underline */
+    color: var(--text-muted);       /* Cleaner look by default */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);     /* Glows Indigo on hover */
+}
+
+/* Style the explicit CV button */
+.nav-links .cv-btn {
+    background-color: var(--accent-color);
+    color: var(--text-color) !important;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-links .cv-btn:hover {
+    background-color: #4f46e5;      /* Slightly darker indigo on hover */
+    transform: translateY(-1px);
+}
+
+/* --- Mobile Hamburger Toggle Button Styling --- */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    height: 3px;
+    width: 100%;
+    background-color: var(--accent-color); /* Updated to inherit theme color */
+    border-radius: 10px;
+}
+
+/* --- Hero Section --- */
+.Hero-section {
+    height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #111827 0%, #030712 100%); /* Premium dark blend */
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--text-color);       /* Light text fits dark indigo button beautifully */
+    padding: 10px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-2px);    /* Subtle lift on hover */
+    background-color: #4f46e5;
+}
+
+.highlight {
+    color: var(--accent-color);
+}
+
+/* --- About Section --- */
+.about-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap; /* Lets tags drop to next line if screen is narrow */
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.skills-tags span {
+    background-color: var(--card-bg);
+    border: 1px solid #1f2937;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--accent-color);
+}
+
+/* --- Projects Section Layout --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.project-card {
+    background-color: var(--card-bg);
+    border: 1px solid #1f2937;
+    padding: 25px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color); /* Subtle modern focus line on hover */
+}
+
+.project-card h3 {
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.project-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.project-tech {
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* --- Contact Form --- */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.contact-section p {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    background-color: var(--card-bg);
+    border: 1px solid #1f2937;
+    color: var(--text-color);
+    padding: 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* --- Footer Elements --- */
+footer {
+    text-align: center;
+    padding-top: 20px;
+    color: var(--text-muted);
+}
+
+/* --- JavaScript Animation Classes --- */
+.hero-subtext {
+    font-size: 1.2rem;
+    color: #e5e7eb;
+}
+
+/* Flashing cursor animation */
+.cursor {
+    color: var(--accent-color); /* Inherits theme indigo accent */
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Scroll reveal initialization */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-in-out;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Mobile Responsiveness (Screens 768px and smaller) --- */
+@media screen and (max-width: 768px) {
+    /* Adjust text sizing for mobile devices */
+    .hero-subtext {
+        font-size: 1rem; 
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    /* Show the hamburger menu button layout */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Stack links vertically and pin them underneath the fixed header position */
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        position: fixed;
+        top: var(--nav-height);   
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-color); /* Changes automatically with layout theme */
+        padding: 30px 0;
+        text-align: center;
+        gap: 25px;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Toggle visibility via JavaScript class active inclusion */
+    .nav-links.active {
+        display: flex;
+    }
+  
+    .nav-links .cv-btn {
+        display: inline-block;
+        margin: 0 auto;
+    }
+}
+/* ==========================================================================
+   SOCIAL MEDIA LINK SECTIONS (HERO & FOOTER)
+   ========================================================================== */
+
+/* --- 1. Hero Section Social Links (Under Main Button) --- */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;                       /* Wide spacing for main landing area */
+    margin-top: 35px;                /* Pushes links below your main button */
+}
+
+.social-links a {
+    color: var(--text-muted);        /* Muted off-white/gray starting color */
+    font-size: 1.8rem;               /* Larger prominent icon display */
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover Animation for Hero icons */
+.social-links a:hover {
+    color: var(--accent-color);      /* Glows electric indigo */
+    transform: translateY(-4px);     /* Moves up dynamically */
+}
+
+
+/* --- 2. Footer Section Base Layout --- */
+.footer-section {
+    background-color: #030712;       /* Ultra deep background match */
+    border-top: 1px solid #111827;   /* Sleek division border */
+    padding: 40px 10%;               /* Uniform side margins */
+    margin-top: 60px;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;             /* Centers icons and text vertically */
+    gap: 20px;
+}
+
+
+/* --- 3. Footer Specific Social Links Row --- */
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 20px;                       /* Slightly tighter gap for footer look */
+}
+
+.footer-socials a {
+    color: var(--text-muted);        
+    font-size: 1.5rem;               /* Cleaner, slightly smaller icons for base */
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover Animation for Footer icons */
+.footer-socials a:hover {
+    color: var(--accent-color);      
+    transform: translateY(-3px);     
+}
+
+
+/* --- 4. Brand Specific Color Transitions (Applies to Both Rows) --- */
+.social-links a[aria-label="Instagram"]:hover,
+.footer-socials a[aria-label="Instagram"]:hover { 
+    color: #e1306c; 
+}
+
+.social-links a[aria-label="WhatsApp"]:hover,
+.footer-socials a[aria-label="WhatsApp"]:hover { 
+    color: #25d366; 
+}
+
+.social-links a[aria-label="LinkedIn"]:hover,
+.footer-socials a[aria-label="LinkedIn"]:hover { 
+    color: #0a66c2; 
+}
+
+.social-links a[aria-label="Email"]:hover,
+.footer-socials a[aria-label="Email"]:hover { 
+    color: #ea4335;                  /* Clean red tint for Gmail access focus */
+}
+
+
+/* --- 5. Footer Copyright Credits Typography --- */
+.footer-credits {
+    text-align: center;
+}
+
+.footer-credits h6 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
